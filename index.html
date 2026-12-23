@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KISAN CHASMA GHAR | Luxury Optical Atelier</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Luxury Headings) & Plus Jakarta Sans (Clean UI) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            800: '#1e2430',
+                            900: '#11151d',
+                            950: '#090b10',
+                        },
+                        gold: {
+                            300: '#fcd34d',
+                            400: '#f5c056',
+                            500: '#d49a2a',
+                            600: '#b37d1b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom luxury scrollbar & subtle animations */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f8fafc; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .glass { background: rgba(17, 21, 29, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+        .glass-light { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .fade-in { animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-[#faf9f6] text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-gold-400/30">
+
+    <!-- Announcement Banner (Controlled by Tech Panel) -->
+    <div id="announcement-banner" class="hidden bg-gradient-to-r from-obsidian-950 via-obsidian-900 to-obsidian-950 text-gold-300 text-xs font-medium px-4 py-2 text-center border-b border-gold-500/20 tracking-wide">
+        <span id="announcement-text">Free Eye Checkup & Anti-Glare Upgrade this week!</span>
+    </div>
+
+    <!-- Clean Luxury Top Navigation Bar (Customer Front) -->
+    <header id="main-navbar" class="glass text-white sticky top-0 z-40 border-b border-white/10 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <div class="flex items-center space-x-3.5 cursor-pointer group" onclick="app.goHome()">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-gold-300 to-gold-600 flex items-center justify-center text-obsidian-950 shadow-lg shadow-gold-500/20 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-glasses text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-serif font-bold text-lg sm:text-xl tracking-wide leading-none text-white">KISAN CHASMA GHAR</h1>
+                        <p class="text-[10px] text-gold-400 tracking-[0.22em] uppercase font-semibold mt-1">Optical Atelier &bull; Est. 1998</p>
+                    </div>
+                </div>
+
+                <!-- Right Actions: ONLY Sign In (or Profile Dropdown) & Shopping Cart -->
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <!-- Unauthenticated Sign In Button -->
+                    <button id="nav-signin-btn" onclick="app.openAuthModal('signin')" class="px-4 sm:px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+                        <i class="fa-regular fa-user text-gold-400"></i>
+                        <span>Sign In</span>
+                    </button>
+
+                    <!-- Authenticated Customer Profile Dropdown -->
+                    <div id="nav-profile-menu" class="hidden relative">
+                        <button onclick="app.toggleProfileDropdown()" class="flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition">
+                            <span id="profile-avatar" class="w-7 h-7 rounded-full bg-gradient-to-br from-gold-300 to-gold-600 text-obsidian-950 text-xs font-extrabold flex items-center justify-center">S</span>
+                            <span id="profile-name" class="text-xs sm:text-sm font-semibold hidden sm:inline max-w-[120px] truncate">Customer</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] text-gold-400"></i>
+                        </button>
+                        <div id="profile-dropdown" class="hidden absolute right-0 mt-2.5 w-52 bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 py-2 overflow-hidden z-50 fade-in">
+                            <div class="px-4 py-2 border-b border-slate-100">
+                                <p id="dropdown-user-name" class="text-xs font-bold text-obsidian-900 truncate"></p>
+                                <p id="dropdown-user-email" class="text-[11px] text-slate-500 truncate"></p>
+                            </div>
+                            <button onclick="app.openMyOrdersModal()" class="w-full text-left px-4 py-2.5 text-xs font-semibold hover:bg-slate-50 flex items-center gap-2.5 transition">
+                                <i class="fa-solid fa-box-open text-gold-600"></i> My Orders
+                            </button>
+                            <button onclick="app.signOut()" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 flex items-center gap-2.5 transition">
+                                <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Shopping Cart Button -->
+                    <button id="nav-cart-btn" onclick="app.toggleCart(true)" class="relative bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-obsidian-950 font-bold px-3.5 sm:px-4 py-2.5 rounded-full transition flex items-center space-x-2 shadow-lg shadow-gold-500/20">
+                        <i class="fa-solid fa-bag-shopping text-sm"></i>
+                        <span id="cart-count" class="text-[11px] font-extrabold bg-obsidian-950 text-white rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Maintenance Mode Overlay (Shown only to Customers when enabled by Tech Team) -->
+    <div id="maintenance-overlay" class="hidden flex-1 flex items-center justify-center p-6 bg-[#faf9f6]">
+        <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl p-10 text-center border border-slate-200/80">
+            <div class="w-16 h-16 bg-gold-300/25 text-gold-600 rounded-2xl flex items-center justify-center mx-auto mb-5 text-3xl">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+            </div>
+            <h2 class="font-serif text-3xl font-bold text-obsidian-900 mb-2">Under Maintenance</h2>
+            <p class="text-slate-500 text-sm mb-7 leading-relaxed">KISAN CHASMA GHAR is currently receiving scheduled upgrades. Please check back shortly.</p>
+            <button onclick="app.openAuthModal('signin')" class="w-full py-3 bg-obsidian-900 text-white rounded-full text-sm font-semibold hover:bg-obsidian-800 transition">
+                Staff Sign In
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Dynamic Content Container -->
+    <main id="main-content" class="flex-1 w-full">
+        <!-- Customer Storefront, Admin Dashboard, or Tech Panel rendered here -->
+    </main>
+
+    <!-- Footer (Shown on Customer Storefront) -->
+    <footer id="main-footer" class="bg-obsidian-950 text-slate-400 text-xs py-8 border-t border-white/10 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="text-center sm:text-left">
+                <span class="font-serif text-white text-sm font-semibold tracking-wide">KISAN CHASMA GHAR</span>
+                <span class="mx-2 text-slate-600">|</span>
+                <span>&copy; 2026 Precision Optical Atelier. All rights reserved.</span>
+            </div>
+            <div class="flex items-center space-x-5">
+                <span class="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Durgapur &bull; Pan-India Delivery
+                </span>
+                <button onclick="app.openAuthModal('signin')" class="hover:text-gold-400 transition underline underline-offset-4">Portal Login</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODALS & DRAWERS ================= -->
+
+    <!-- Stylish Sign In / Sign Up Modal with Role Selector -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-obsidian-950/75 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden border border-slate-200 fade-in">
+            <!-- Header -->
+            <div class="bg-gradient-to-br from-obsidian-950 via-obsidian-900 to-obsidian-800 text-white px-7 pt-7 pb-6 relative">
+                <button onclick="app.closeAuthModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+                <p class="text-[10px] text-gold-400 uppercase tracking-[0.22em] font-semibold">Member & Staff Portal</p>
+                <h3 id="auth-heading" class="font-serif text-2xl font-bold mt-1">Welcome Back</h3>
+                <!-- Tabs: Sign In / Sign Up -->
+                <div class="grid grid-cols-2 gap-1 bg-white/10 p-1 rounded-full mt-5">
+                    <button type="button" id="tab-signin" onclick="app.setAuthTab('signin')" class="py-2 rounded-full text-xs font-bold transition bg-gold-400 text-obsidian-950 shadow">Sign In</button>
+                    <button type="button" id="tab-signup" onclick="app.setAuthTab('signup')" class="py-2 rounded-full text-xs font-bold transition text-slate-200 hover:text-white">Sign Up</button>
+                </div>
+            </div>
+
+            <!-- Form Body -->
+            <form id="auth-form" onsubmit="app.handleAuthSubmit(event)" class="p-7 space-y-4">
+                <!-- Account Type / Role Selector -->
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Account Type (Select Portal)</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="app.setAuthRole('customer')" id="role-opt-customer" class="py-2.5 px-2 rounded-xl border-2 text-center transition">
+                            <i class="fa-regular fa-user block text-sm mb-1"></i>
+                            <span class="text-[11px] font-bold">Customer</span>
+                        </button>
+                        <button type="button" onclick="app.setAuthRole('admin')" id="role-opt-admin" class="py-2.5 px-2 rounded-xl border-2 text-center transition">
+                            <i class="fa-solid fa-user-tie block text-sm mb-1"></i>
+                            <span class="text-[11px] font-bold">Admin</span>
+                        </button>
+                        <button type="button" onclick="app.setAuthRole('tech')" id="role-opt-tech" class="py-2.5 px-2 rounded-xl border-2 text-center transition">
+                            <i class="fa-solid fa-code block text-sm mb-1"></i>
+                            <span class="text-[11px] font-bold">Tech Team</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Full Name (Sign Up only) -->
+                <div id="auth-name-wrap" class="hidden">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+                    <input type="text" id="auth-name" placeholder="e.g., Sajid Akhtar" class="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition">
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+                    <input type="email" id="auth-email" required placeholder="you@example.com" class="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition">
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+                    <input type="password" id="auth-password" required placeholder="••••••••" class="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition">
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-full bg-obsidian-900 hover:bg-obsidian-800 text-white font-bold text-sm transition shadow-lg">
+                    Sign In to Storefront
+                </button>
+
+                <!-- Subtle Demo Auto-Fill Pills -->
+                <div class="pt-3 border-t border-slate-100">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 text-center mb-2">Quick Demo Auto-Fill</p>
+                    <div class="flex flex-wrap justify-center gap-1.5">
+                        <button type="button" onclick="app.fillDemo('customer')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-gold-300/30 text-slate-600 text-[10px] font-semibold transition">Customer</button>
+                        <button type="button" onclick="app.fillDemo('admin')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-gold-300/30 text-slate-600 text-[10px] font-semibold transition">Admin</button>
+                        <button type="button" onclick="app.fillDemo('tech')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-gold-300/30 text-slate-600 text-[10px] font-semibold transition">Tech Team</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Drawer -->
+    <div id="cart-drawer" class="hidden fixed inset-0 z-50 flex justify-end">
+        <div class="fixed inset-0 bg-obsidian-950/60 backdrop-blur-sm" onclick="app.toggleCart(false)"></div>
+        <div class="relative w-full max-w-md bg-white h-full shadow-2xl flex flex-col z-10 fade-in">
+            <div class="p-6 bg-obsidian-900 text-white flex justify-between items-center">
+                <h3 class="font-serif font-bold text-xl flex items-center gap-2.5"><i class="fa-solid fa-bag-shopping text-gold-400"></i> Your Selection</h3>
+                <button onclick="app.toggleCart(false)" class="text-slate-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+            <div class="p-6 border-t border-slate-200 bg-[#faf9f6] space-y-4">
+                <div class="flex justify-between text-lg font-bold text-obsidian-900">
+                    <span class="font-serif">Subtotal</span>
+                    <span id="cart-total">₹0</span>
+                </div>
+                <form onsubmit="app.placeOrder(event)" class="space-y-3">
+                    <input type="text" id="checkout-name" required placeholder="Full Name" class="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-gold-500 outline-none">
+                    <input type="tel" id="checkout-phone" required placeholder="Phone Number" class="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-gold-500 outline-none">
+                    <input type="text" id="checkout-address" required placeholder="Delivery Address / City" class="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-gold-500 outline-none">
+                    <button type="submit" id="checkout-btn" class="w-full py-3.5 bg-obsidian-900 hover:bg-obsidian-800 text-white font-bold rounded-full transition shadow-lg text-sm">
+                        Place Order (Cash on Delivery)
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Quick-View Modal -->
+    <div id="product-modal" class="hidden fixed inset-0 z-50 bg-obsidian-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div id="product-modal-content" class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden border border-slate-200 fade-in"></div>
+    </div>
+
+    <!-- Customer "My Orders" Modal -->
+    <div id="my-orders-modal" class="hidden fixed inset-0 z-50 bg-obsidian-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden border border-slate-200 fade-in max-h-[85vh] flex flex-col">
+            <div class="bg-obsidian-900 text-white p-5 flex justify-between items-center">
+                <h3 class="font-serif font-bold text-xl">My Orders</h3>
+                <button onclick="document.getElementById('my-orders-modal').classList.add('hidden')" class="text-slate-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="my-orders-list" class="p-6 overflow-y-auto space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Product Modal (Admin) -->
+    <div id="inventory-modal" class="hidden fixed inset-0 z-50 bg-obsidian-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden border border-slate-200 fade-in">
+            <div class="bg-obsidian-900 text-white p-5 flex justify-between items-center">
+                <h3 id="inv-modal-title" class="font-serif font-bold text-xl">Add Eyeglass Product</h3>
+                <button onclick="app.closeInvModal()" class="text-slate-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="app.saveProduct(event)" class="p-6 space-y-3">
+                <input type="hidden" id="inv-id">
+                <div>
+                    <label class="text-xs font-semibold text-slate-600">Product Name</label>
+                    <input type="text" id="inv-name" required class="w-full mt-1 px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-gold-500 outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs font-semibold text-slate-600">Category</label>
+                        <select id="inv-category" class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-slate-300 outline-none">
+                            <option value="Frames">Frames</option>
+                            <option value="Sunglasses">Sunglasses</option>
+                            <option value="Blue-Light">Blue-Light</option>
+                            <option value="Power Lenses">Power Lenses</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs font-semibold text-slate-600">Price (₹)</label>
+                        <input type="number" id="inv-price" required min="1" class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-slate-300 outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs font-semibold text-slate-600">Stock Qty</label>
+                        <input type="number" id="inv-stock" required min="0" class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-slate-300 outline-none">
+                    </div>
+                    <div>
+                        <label class="text-xs font-semibold text-slate-600">Frame Color</label>
+                        <input type="text" id="inv-color" placeholder="e.g. Matte Black" required class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-slate-300 outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="text-xs font-semibold text-slate-600">Description</label>
+                    <textarea id="inv-desc" rows="2" required class="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-slate-300 outline-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="app.closeInvModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-full">Cancel</button>
+                    <button type="submit" class="px-6 py-2 text-xs font-bold bg-gold-500 hover:bg-gold-600 text-obsidian-950 rounded-full">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[70] space-y-2 pointer-events-none"></div>
+
+    <!-- ================= APPLICATION LOGIC ================= -->
+    <script>
+        const DB_KEY = 'kisan_chasma_ghar_db_v2';
+        const USERS_KEY = 'kcg_users';
+
+        const DEFAULT_USERS = [
+            { id: 'U-101', name: 'Sajid Akhtar', email: 'sajid@customer.in', password: 'password123', role: 'customer', joined: '2026-10-12' },
+            { id: 'U-102', name: 'Ramesh Kisan', email: 'admin@kisanchasmaghar.in', password: 'admin123', role: 'admin', joined: '2024-01-05' },
+            { id: 'U-103', name: 'Tech Ops Team', email: 'tech@kisanchasmaghar.in', password: 'tech123', role: 'tech', joined: '2024-01-05' }
+        ];
+
+        const DEFAULT_DB = {
+            settings: {
+                maintenanceMode: false,
+                showAnnouncement: true,
+                announcementText: '✦ Complimentary Blue-Cut Anti-Glare Upgrade on all luxury frames above ₹1,499 ✦'
+            },
+            products: [
+                { id: 'P-101', name: 'Heritage Titanium Round', category: 'Frames', price: 1899, stock: 18, color: 'Brushed Gold', desc: 'Ultra-lightweight titanium round frame crafted for all-day comfort and timeless elegance.' },
+                { id: 'P-102', name: 'Urban Aviator Polarized', category: 'Sunglasses', price: 2499, stock: 9, color: 'Matte Black / Green', desc: 'UV400 polarized lenses in a sleek steel aviator frame built for bright Indian summers.' },
+                { id: 'P-103', name: 'CodeShield Blue-Cut Pro', category: 'Blue-Light', price: 1499, stock: 24, color: 'Tortoise Shell', desc: 'Blocks 98% harmful blue light from laptops and smartphones. Ideal for students & developers.' },
+                { id: 'P-104', name: 'AirFlex Rimless Power', category: 'Power Lenses', price: 2999, stock: 3, color: 'Gunmetal', desc: 'Featherweight rimless chassis with high-index anti-reflective prescription lens support.' },
+                { id: 'P-105', name: 'Classic Wayfarer UV', category: 'Sunglasses', price: 1299, stock: 15, color: 'Jet Black', desc: 'Timeless acetate wayfarer sunglasses offering crisp outdoor contrast and durability.' },
+                { id: 'P-106', name: 'Scholar Square Acetate', category: 'Frames', price: 999, stock: 4, color: 'Deep Navy', desc: 'Affordable, sturdy square frame designed for daily wear and clear wide-angle vision.' }
+            ],
+            orders: [
+                { id: 'ORD-5001', customer: 'Amit Sharma', email: 'amit@example.in', phone: '9876543210', address: 'Durgapur, WB', items: [{ name: 'Heritage Titanium Round', qty: 1, price: 1899 }], total: 1899, status: 'Delivered', date: '2026-12-20' },
+                { id: 'ORD-5002', customer: 'Priya Das', email: 'priya@example.in', phone: '9123456789', address: 'Kolkata, WB', items: [{ name: 'CodeShield Blue-Cut Pro', qty: 2, price: 1499 }], total: 2998, status: 'Shipped', date: '2026-12-22' },
+                { id: 'ORD-5003', customer: 'Vikram Singh', email: 'vikram@example.in', phone: '9988776655', address: 'Asansol, WB', items: [{ name: 'Urban Aviator Polarized', qty: 1, price: 2499 }], total: 2499, status: 'Pending', date: '2026-12-24' }
+            ],
+            logs: [
+                { time: '03:10:02', level: 'INFO', msg: 'Atelier database initialized successfully.' },
+                { time: '03:11:15', level: 'INFO', msg: 'Auth gateway ready for Customer, Admin, and Tech Team roles.' },
+                { time: '03:12:40', level: 'WARN', msg: 'Low stock alert detected on P-104 (AirFlex Rimless Power).' }
+            ]
+        };
+
+        const app = {
+            db: null,
+            users: [],
+            currentUser: null, // null when signed out
+            cart: [],
+            activeCategory: 'All',
+            searchQuery: '',
+            dbInspectorTab: 'products',
+            authTab: 'signin',
+            authRole: 'customer',
+
+            init() {
+                this.loadStorage();
+                this.applySettings();
+                this.updateNavbar();
+                this.renderView();
+                // Close profile dropdown on outside click
+                document.addEventListener('click', (e) => {
+                    const menu = document.getElementById('nav-profile-menu');
+                    const dd = document.getElementById('profile-dropdown');
+                    if (menu && dd && !menu.contains(e.target)) dd.classList.add('hidden');
+                });
+            },
+
+            loadStorage() {
+                try {
+                    const rawDb = localStorage.getItem(DB_KEY);
+                    this.db = rawDb ? JSON.parse(rawDb) : JSON.parse(JSON.stringify(DEFAULT_DB));
+                    if (!rawDb) this.saveDB();
+
+                    const rawUsers = localStorage.getItem(USERS_KEY);
+                    this.users = rawUsers ? JSON.parse(rawUsers) : JSON.parse(JSON.stringify(DEFAULT_USERS));
+                    if (!rawUsers) this.saveUsers();
+                } catch (e) {
+                    this.db = JSON.parse(JSON.stringify(DEFAULT_DB));
+                    this.users = JSON.parse(JSON.stringify(DEFAULT_USERS));
+                }
+            },
+
+            saveDB() { localStorage.setItem(DB_KEY, JSON.stringify(this.db)); },
+            saveUsers() { localStorage.setItem(USERS_KEY, JSON.stringify(this.users)); },
+
+            addLog(level, msg) {
+                const time = new Date().toTimeString().split(' ')[0];
+                this.db.logs.unshift({ time, level, msg });
+                if (this.db.logs.length > 50) this.db.logs.pop();
+                this.saveDB();
+            },
+
+            toast(message, type = 'success') {
+                const container = document.getElementById('toast-container');
+                const styles = {
+                    success: 'bg-obsidian-900 text-gold-300 border border-gold-500/40',
+                    error: 'bg-rose-600 text-white',
+                    info: 'bg-obsidian-900 text-white border border-white/15',
+                    warning: 'bg-gold-500 text-obsidian-950'
+                };
+                const el = document.createElement('div');
+                el.className = `${styles[type] || styles.info} px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2 pointer-events-auto fade-in`;
+                el.innerHTML = `<i class="fa-solid fa-sparkles"></i><span>${message}</span>`;
+                container.appendChild(el);
+                setTimeout(() => el.remove(), 3400);
+            },
+
+            applySettings() {
+                const banner = document.getElementById('announcement-banner');
+                const bannerText = document.getElementById('announcement-text');
+                if (this.db.settings.showAnnouncement && (!this.currentUser || this.currentUser.role === 'customer')) {
+                    banner.classList.remove('hidden');
+                    bannerText.textContent = this.db.settings.announcementText;
+                } else {
+                    banner.classList.add('hidden');
+                }
+            },
+
+            // ================= AUTH MODAL LOGIC =================
+            openAuthModal(tab = 'signin') {
+                this.setAuthTab(tab);
+                this.setAuthRole('customer');
+                document.getElementById('auth-modal').classList.remove('hidden');
+            },
+            closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); },
+
+            setAuthTab(tab) {
+                this.authTab = tab;
+                const tabIn = document.getElementById('tab-signin');
+                const tabUp = document.getElementById('tab-signup');
+                const nameWrap = document.getElementById('auth-name-wrap');
+                const nameInput = document.getElementById('auth-name');
+                const heading = document.getElementById('auth-heading');
+
+                if (tab === 'signin') {
+                    tabIn.className = 'py-2 rounded-full text-xs font-bold transition bg-gold-400 text-obsidian-950 shadow';
+                    tabUp.className = 'py-2 rounded-full text-xs font-bold transition text-slate-200 hover:text-white';
+                    nameWrap.classList.add('hidden');
+                    nameInput.required = false;
+                    heading.textContent = 'Welcome Back';
+                } else {
+                    tabUp.className = 'py-2 rounded-full text-xs font-bold transition bg-gold-400 text-obsidian-950 shadow';
+                    tabIn.className = 'py-2 rounded-full text-xs font-bold transition text-slate-200 hover:text-white';
+                    nameWrap.classList.remove('hidden');
+                    nameInput.required = true;
+                    heading.textContent = 'Create Account';
+                }
+                this.updateAuthSubmitLabel();
+            },
+
+            setAuthRole(role) {
+                this.authRole = role;
+                ['customer', 'admin', 'tech'].forEach(r => {
+                    const btn = document.getElementById(`role-opt-${r}`);
+                    if (r === role) {
+                        btn.className = 'py-2.5 px-2 rounded-xl border-2 border-gold-500 bg-gold-300/15 text-obsidian-900 text-center transition';
+                    } else {
+                        btn.className = 'py-2.5 px-2 rounded-xl border-2 border-slate-200 text-slate-500 hover:border-slate-300 text-center transition';
+                    }
+                });
+                this.updateAuthSubmitLabel();
+            },
+
+            updateAuthSubmitLabel() {
+                const roleNames = { customer: 'Storefront', admin: 'Admin Portal', tech: 'Tech Panel' };
+                const action = this.authTab === 'signin' ? 'Sign In' : 'Create Account';
+                document.getElementById('auth-submit-btn').textContent = `${action} — ${roleNames[this.authRole]}`;
+            },
+
+            fillDemo(role) {
+                const demo = DEFAULT_USERS.find(u => u.role === role);
+                if (!demo) return;
+                this.setAuthTab('signin');
+                this.setAuthRole(role);
+                document.getElementById('auth-email').value = demo.email;
+                document.getElementById('auth-password').value = demo.password;
+            },
+
+            handleAuthSubmit(e) {
+                e.preventDefault();
+                const email = document.getElementById('auth-email').value.trim().toLowerCase();
+                const password = document.getElementById('auth-password').value;
+
+                if (this.authTab === 'signup') {
+                    const name = document.getElementById('auth-name').value.trim();
+                    if (this.users.some(u => u.email.toLowerCase() === email)) {
+                        this.toast('An account with this email already exists.', 'error');
+                        return;
+                    }
+                    const newUser = {
+                        id: 'U-' + (100 + this.users.length + 1),
+                        name,
+                        email,
+                        password,
+                        role: this.authRole,
+                        joined: new Date().toISOString().split('T')[0]
+                    };
+                    this.users.push(newUser);
+                    this.saveUsers();
+                    this.currentUser = newUser;
+                    this.addLog('INFO', `New ${this.authRole.toUpperCase()} account registered: ${email}`);
+                    this.toast(`Welcome to KISAN CHASMA GHAR, ${name}!`);
+                } else {
+                    const found = this.users.find(u => u.email.toLowerCase() === email && u.password === password);
+                    if (!found) {
+                        this.toast('Invalid email or password. Try the demo auto-fill buttons!', 'error');
+                        return;
+                    }
+                    if (found.role !== this.authRole) {
+                        this.toast(`This account is registered as ${found.role.toUpperCase()}. Please select the matching Account Type.`, 'warning');
+                        return;
+                    }
+                    this.currentUser = found;
+                    this.addLog('INFO', `${found.name} signed in to [${found.role.toUpperCase()}] portal.`);
+                    this.toast(`Signed in as ${found.name}`);
+                }
+
+                this.closeAuthModal();
+                document.getElementById('auth-form').reset();
+                this.updateNavbar();
+                this.applySettings();
+                this.renderView();
+            },
+
+            signOut() {
+                if (this.currentUser) {
+                    this.addLog('INFO', `${this.currentUser.name} signed out.`);
+                }
+                this.currentUser = null;
+                document.getElementById('profile-dropdown').classList.add('hidden');
+                this.updateNavbar();
+                this.applySettings();
+                this.renderView();
+                this.toast('You have been signed out.', 'info');
+            },
+
+            toggleProfileDropdown() {
+                document.getElementById('profile-dropdown').classList.toggle('hidden');
+            },
+
+            updateNavbar() {
+                const navbar = document.getElementById('main-navbar');
+                const footer = document.getElementById('main-footer');
+                const signInBtn = document.getElementById('nav-signin-btn');
+                const profileMenu = document.getElementById('nav-profile-menu');
+
+                // Hide customer navbar/footer when Admin or Tech is logged in (full-screen dashboards)
+                if (this.currentUser && (this.currentUser.role === 'admin' || this.currentUser.role === 'tech')) {
+                    navbar.classList.add('hidden');
+                    footer.classList.add('hidden');
+                    return;
+                }
+
+                navbar.classList.remove('hidden');
+                footer.classList.remove('hidden');
+
+                if (this.currentUser && this.currentUser.role === 'customer') {
+                    signInBtn.classList.add('hidden');
+                    profileMenu.classList.remove('hidden');
+                    document.getElementById('profile-avatar').textContent = this.currentUser.name.charAt(0).toUpperCase();
+                    document.getElementById('profile-name').textContent = this.currentUser.name;
+                    document.getElementById('dropdown-user-name').textContent = this.currentUser.name;
+                    document.getElementById('dropdown-user-email').textContent = this.currentUser.email;
+                } else {
+                    signInBtn.classList.remove('hidden');
+                    profileMenu.classList.add('hidden');
+                }
+            },
+
+            goHome() {
+                if (!this.currentUser || this.currentUser.role === 'customer') {
+                    this.activeCategory = 'All';
+                    this.searchQuery = '';
+                    this.renderView();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            },
+
+            renderView() {
+                const main = document.getElementById('main-content');
+                const maintOverlay = document.getElementById('maintenance-overlay');
+                const role = this.currentUser ? this.currentUser.role : 'customer';
+
+                if (role === 'customer' && this.db.settings.maintenanceMode) {
+                    main.classList.add('hidden');
+                    maintOverlay.classList.remove('hidden');
+                    return;
+                } else {
+                    main.classList.remove('hidden');
+                    maintOverlay.classList.add('hidden');
+                }
+
+                if (role === 'admin') this.renderAdminView(main);
+                else if (role === 'tech') this.renderTechView(main);
+                else this.renderCustomerView(main);
+            },
+
+            // Helper Luxury SVG Eyeglass Illustration
+            getGlassSVG(category) {
+                const colors = {
+                    'Frames': '#11151d',
+                    'Sunglasses': '#090b10',
+                    'Blue-Light': '#b37d1b',
+                    'Power Lenses': '#334155'
+                };
+                const stroke = colors[category] || '#11151d';
+                const lensFill = category === 'Sunglasses' ? 'rgba(9,11,16,0.82)' : (category === 'Blue-Light' ? 'rgba(212,154,42,0.12)' : 'rgba(241,245,249,0.5)');
+                return `
+                <svg viewBox="0 0 220 90" class="w-48 h-20 drop-shadow-sm transition-transform duration-500 group-hover:scale-105">
+                    <path d="M18 32 Q18 18 52 18 Q88 18 90 36 Q90 66 56 68 Q22 68 18 32 Z" fill="${lensFill}" stroke="${stroke}" stroke-width="4.5"/>
+                    <path d="M130 36 Q132 18 168 18 Q202 18 202 32 Q198 68 164 68 Q130 66 130 36 Z" fill="${lensFill}" stroke="${stroke}" stroke-width="4.5"/>
+                    <path d="M90 34 Q110 22 130 34" fill="none" stroke="${stroke}" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M18 28 L4 22" stroke="${stroke}" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M202 28 L216 22" stroke="${stroke}" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M32 28 L48 28" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M144 28 L160 28" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>`;
+            },
+
+            // ================= VIEW 1: LUXURY CUSTOMER STOREFRONT =================
+            renderCustomerView(container) {
+                const categories = ['All', 'Frames', 'Sunglasses', 'Blue-Light', 'Power Lenses'];
+                const filtered = this.db.products.filter(p => {
+                    const matchCat = this.activeCategory === 'All' || p.category === this.activeCategory;
+                    const matchSearch = p.name.toLowerCase().includes(this.searchQuery.toLowerCase()) ||
+                                        p.color.toLowerCase().includes(this.searchQuery.toLowerCase());
+                    return matchCat && matchSearch;
+                });
+
+                container.innerHTML = `
+                <div class="fade-in">
+                    <!-- Full-bleed Luxury Hero -->
+                    <section class="relative overflow-hidden bg-gradient-to-br from-obsidian-950 via-obsidian-900 to-obsidian-800 text-white">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12">
+                            <div class="max-w-2xl space-y-6 text-center lg:text-left">
+                                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/15 text-gold-300 text-[11px] font-semibold tracking-[0.2em] uppercase border border-gold-400/30">
+                                    <i class="fa-solid fa-crown text-[10px]"></i> Signature Collection 2026
+                                </span>
+                                <h2 class="font-serif text-4xl sm:text-6xl font-bold tracking-tight leading-[1.1]">
+                                    Timeless Vision,<br>
+                                    <span class="italic text-gold-400 font-medium">Artfully Crafted.</span>
+                                </h2>
+                                <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                                    Experience precision optics at KISAN CHASMA GHAR. Hand-finished frames, UV400 polarized sunglasses, and anti-fatigue blue-light lenses tailored for effortless elegance.
+                                </p>
+                                <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-2">
+                                    <button onclick="document.getElementById('catalog-section').scrollIntoView({behavior:'smooth'})" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-obsidian-950 font-bold text-sm transition shadow-xl shadow-gold-500/20">
+                                        Explore Eyewear
+                                    </button>
+                                    <button onclick="app.openAuthModal('signup')" class="px-8 py-3.5 rounded-full bg-white/5 hover:bg-white/15 text-white font-semibold text-sm transition border border-white/20">
+                                        Join Atelier Member
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="hidden lg:flex w-80 h-80 rounded-full bg-gradient-to-br from-gold-400/20 to-transparent border border-gold-400/20 items-center justify-center relative">
+                                <div class="scale-150">${this.getGlassSVG('Blue-Light')}</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Catalog Section -->
+                    <section id="catalog-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-slate-200 pb-6">
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-600">Curated Gallery</p>
+                                <h3 class="font-serif text-3xl font-bold text-obsidian-900 mt-1">Our Collection</h3>
+                            </div>
+                            <div class="relative w-full md:w-80">
+                                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                <input type="text" value="${this.searchQuery}" oninput="app.setSearch(this.value)" placeholder="Search frames, colors..." class="w-full pl-11 pr-4 py-2.5 text-sm rounded-full bg-white border border-slate-200 focus:ring-2 focus:ring-gold-500 outline-none shadow-sm">
+                            </div>
+                        </div>
+
+                        <!-- Category Pills -->
+                        <div class="flex flex-wrap gap-2">
+                            ${categories.map(cat => `
+                                <button onclick="app.setCategory('${cat}')" class="px-5 py-2 rounded-full text-xs font-bold tracking-wide transition ${this.activeCategory === cat ? 'bg-obsidian-900 text-gold-300 shadow-md' : 'bg-white text-slate-600 border border-slate-200 hover:border-gold-400'}">
+                                    ${cat}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <!-- Product Grid -->
+                        ${filtered.length === 0 ? `
+                            <div class="bg-white rounded-3xl p-16 text-center border border-slate-200">
+                                <i class="fa-solid fa-glasses text-4xl text-slate-300 mb-3"></i>
+                                <p class="text-slate-500 font-medium">No eyewear found matching your selection.</p>
+                            </div>
+                        ` : `
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                                ${filtered.map(p => `
+                                    <div class="group bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                                        <div onclick="app.openProductModal('${p.id}')" class="cursor-pointer bg-gradient-to-br from-slate-50 to-slate-100 h-52 flex items-center justify-center relative">
+                                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 text-obsidian-900 text-[10px] font-bold uppercase tracking-wider shadow-sm">${p.category}</span>
+                                            ${p.stock <= 5 ? `<span class="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold">Only ${p.stock} left</span>` : ''}
+                                            ${this.getGlassSVG(p.category)}
+                                        </div>
+                                        <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+                                            <div>
+                                                <div class="flex justify-between items-start gap-2">
+                                                    <h4 onclick="app.openProductModal('${p.id}')" class="font-serif font-bold text-obsidian-900 text-lg cursor-pointer hover:text-gold-600 transition">${p.name}</h4>
+                                                    <span class="font-extrabold text-obsidian-900 text-lg">₹${p.price.toLocaleString()}</span>
+                                                </div>
+                                                <p class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-circle text-[8px] mr-1.5 text-gold-500"></i>${p.color}</p>
+                                                <p class="text-xs text-slate-600 mt-2.5 leading-relaxed line-clamp-2">${p.desc}</p>
+                                            </div>
+                                            <div class="flex gap-2.5">
+                                                <button onclick="app.openProductModal('${p.id}')" class="px-4 py-2.5 rounded-full border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition">Quick View</button>
+                                                <button onclick="app.addToCart('${p.id}')" ${p.stock === 0 ? 'disabled' : ''} class="flex-1 py-2.5 rounded-full bg-obsidian-900 hover:bg-obsidian-800 disabled:bg-slate-300 text-white text-xs font-bold transition flex items-center justify-center gap-2">
+                                                    <i class="fa-solid fa-bag-shopping text-gold-400"></i> ${p.stock === 0 ? 'Sold Out' : 'Add to Cart'}
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `}
+                    </section>
+                </div>`;
+            },
+
+            setCategory(cat) { this.activeCategory = cat; this.renderView(); },
+            setSearch(q) { this.searchQuery = q; this.renderView(); },
+
+            openProductModal(id) {
+                const p = this.db.products.find(x => x.id === id);
+                if (!p) return;
+                document.getElementById('product-modal-content').innerHTML = `
+                    <div class="bg-slate-100 h-52 flex items-center justify-center relative">
+                        <button onclick="document.getElementById('product-modal').classList.add('hidden')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white text-slate-700 shadow flex items-center justify-center hover:bg-slate-200"><i class="fa-solid fa-xmark"></i></button>
+                        ${this.getGlassSVG(p.category)}
+                    </div>
+                    <div class="p-7 space-y-4">
+                        <div class="flex justify-between items-start gap-2">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-600">${p.category}</span>
+                                <h3 class="font-serif text-2xl font-bold text-obsidian-900 mt-0.5">${p.name}</h3>
+                            </div>
+                            <span class="text-2xl font-extrabold text-obsidian-900">₹${p.price.toLocaleString()}</span>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">${p.desc}</p>
+                        <div class="flex flex-wrap items-center gap-4 text-xs text-slate-600 bg-[#faf9f6] p-3.5 rounded-2xl border border-slate-200">
+                            <span><strong>Finish:</strong> ${p.color}</span>
+                            <span><strong>Availability:</strong> ${p.stock} units</span>
+                            <span><strong>SKU:</strong> ${p.id}</span>
+                        </div>
+                        <button onclick="app.addToCart('${p.id}'); document.getElementById('product-modal').classList.add('hidden');" ${p.stock === 0 ? 'disabled' : ''} class="w-full py-3.5 rounded-full bg-obsidian-900 hover:bg-obsidian-800 disabled:bg-slate-300 text-white font-bold text-sm transition shadow-lg">
+                            ${p.stock === 0 ? 'Out of Stock' : 'Add to Shopping Bag'}
+                        </button>
+                    </div>
+                `;
+                document.getElementById('product-modal').classList.remove('hidden');
+            },
+
+            openMyOrdersModal() {
+                document.getElementById('profile-dropdown').classList.add('hidden');
+                const list = document.getElementById('my-orders-list');
+                const myOrders = this.db.orders.filter(o =>
+                    this.currentUser && (o.email === this.currentUser.email || o.customer.toLowerCase() === this.currentUser.name.toLowerCase())
+                );
+                if (myOrders.length === 0) {
+                    list.innerHTML = `<div class="text-center py-10 text-slate-400"><i class="fa-solid fa-box-open text-4xl mb-3"></i><p class="text-sm">You haven't placed any orders yet.</p></div>`;
+                } else {
+                    list.innerHTML = myOrders.map(o => `
+                        <div class="p-4 rounded-2xl border border-slate-200 bg-[#faf9f6] space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-obsidian-900 text-sm">${o.id}</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-gold-300/30 text-gold-600">${o.status}</span>
+                            </div>
+                            <p class="text-xs text-slate-500">${o.items.map(i => `${i.name} × ${i.qty}`).join(', ')}</p>
+                            <div class="flex justify-between text-xs font-bold text-obsidian-900 pt-1 border-t border-slate-200/70">
+                                <span>${o.date}</span>
+                                <span>₹${o.total.toLocaleString()}</span>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                document.getElementById('my-orders-modal').classList.remove('hidden');
+            },
+
+            // Cart Logic
+            addToCart(productId) {
+                const p = this.db.products.find(x => x.id === productId);
+                if (!p || p.stock <= 0) return;
+                const existing = this.cart.find(item => item.id === productId);
+                if (existing) {
+                    if (existing.qty >= p.stock) {
+                        this.toast(`Only ${p.stock} units available in stock.`, 'warning');
+                        return;
+                    }
+                    existing.qty++;
+                } else {
+                    this.cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
+                }
+                this.updateCartCount();
+                this.toast(`${p.name} added to bag`);
+            },
+
+            updateCartCount() {
+                document.getElementById('cart-count').textContent = this.cart.reduce((sum, i) => sum + i.qty, 0);
+            },
+
+            toggleCart(show) {
+                const drawer = document.getElementById('cart-drawer');
+                if (show) {
+                    this.renderCartItems();
+                    if (this.currentUser) {
+                        document.getElementById('checkout-name').value = this.currentUser.name;
+                    }
+                    drawer.classList.remove('hidden');
+                } else {
+                    drawer.classList.add('hidden');
+                }
+            },
+
+            renderCartItems() {
+                const container = document.getElementById('cart-items');
+                const totalEl = document.getElementById('cart-total');
+                const checkoutBtn = document.getElementById('checkout-btn');
+
+                if (this.cart.length === 0) {
+                    container.innerHTML = `<div class="text-center py-14 text-slate-400"><i class="fa-solid fa-bag-shopping text-4xl mb-3"></i><p class="text-sm">Your shopping bag is empty.</p></div>`;
+                    totalEl.textContent = '₹0';
+                    checkoutBtn.disabled = true;
+                    checkoutBtn.classList.add('opacity-50');
+                    return;
+                }
+
+                checkoutBtn.disabled = false;
+                checkoutBtn.classList.remove('opacity-50');
+                const total = this.cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+                totalEl.textContent = `₹${total.toLocaleString()}`;
+
+                container.innerHTML = this.cart.map(item => `
+                    <div class="flex items-center justify-between bg-[#faf9f6] p-4 rounded-2xl border border-slate-200">
+                        <div>
+                            <h4 class="font-bold text-obsidian-900 text-sm">${item.name}</h4>
+                            <p class="text-xs text-slate-500">₹${item.price.toLocaleString()} × ${item.qty}</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="app.changeCartQty('${item.id}', -1)" class="w-7 h-7 rounded-full bg-white border border-slate-300 text-slate-700 font-bold hover:bg-slate-100">-</button>
+                            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                            <button onclick="app.changeCartQty('${item.id}', 1)" class="w-7 h-7 rounded-full bg-white border border-slate-300 text-slate-700 font-bold hover:bg-slate-100">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            changeCartQty(id, delta) {
+                const idx = this.cart.findIndex(i => i.id === id);
+                if (idx === -1) return;
+                this.cart[idx].qty += delta;
+                if (this.cart[idx].qty <= 0) this.cart.splice(idx, 1);
+                this.updateCartCount();
+                this.renderCartItems();
+            },
+
+            placeOrder(e) {
+                e.preventDefault();
+                if (this.cart.length === 0) return;
+
+                const name = document.getElementById('checkout-name').value.trim();
+                const phone = document.getElementById('checkout-phone').value.trim();
+                const address = document.getElementById('checkout-address').value.trim();
+                const total = this.cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+                this.cart.forEach(item => {
+                    const p = this.db.products.find(x => x.id === item.id);
+                    if (p) p.stock = Math.max(0, p.stock - item.qty);
+                });
+
+                const orderId = 'ORD-' + (5000 + this.db.orders.length + 1);
+                this.db.orders.unshift({
+                    id: orderId,
+                    customer: name,
+                    email: this.currentUser ? this.currentUser.email : 'guest@checkout.in',
+                    phone,
+                    address,
+                    items: [...this.cart],
+                    total,
+                    status: 'Pending',
+                    date: new Date().toISOString().split('T')[0]
+                });
+                this.addLog('INFO', `New order ${orderId} placed by ${name} (₹${total}).`);
+                this.saveDB();
+
+                this.cart = [];
+                this.updateCartCount();
+                this.toggleCart(false);
+                e.target.reset();
+                this.renderView();
+                this.toast(`Order ${orderId} confirmed! Thank you for shopping with us.`);
+            },
+
+            // ================= VIEW 2: FULL-SCREEN ADMIN DASHBOARD =================
+            renderAdminView(container) {
+                const totalRevenue = this.db.orders.reduce((sum, o) => sum + o.total, 0);
+                const activeOrders = this.db.orders.filter(o => o.status !== 'Delivered').length;
+                const lowStock = this.db.products.filter(p => p.stock <= 5).length;
+
+                container.innerHTML = `
+                <div class="min-h-screen bg-slate-50 flex flex-col fade-in">
+                    <!-- Admin Topbar -->
+                    <div class="bg-obsidian-950 text-white px-6 py-4 flex items-center justify-between border-b border-white/10 sticky top-0 z-30">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-gold-400 text-obsidian-950 flex items-center justify-center font-bold"><i class="fa-solid fa-chart-line"></i></div>
+                            <div>
+                                <h2 class="font-serif font-bold text-lg leading-none">KISAN CHASMA GHAR &mdash; Admin Portal</h2>
+                                <p class="text-[11px] text-gold-400 mt-0.5">Signed in as ${this.currentUser.name}</p>
+                            </div>
+                        </div>
+                        <button onclick="app.signOut()" class="px-4 py-2 rounded-full bg-white/10 hover:bg-rose-600 text-white text-xs font-semibold transition flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
+                        </button>
+                    </div>
+
+                    <div class="max-w-7xl w-full mx-auto p-6 space-y-6">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                            <h3 class="font-serif text-2xl font-bold text-obsidian-900">Executive Overview</h3>
+                            <button onclick="app.openInvModal()" class="px-5 py-2.5 bg-gold-500 hover:bg-gold-600 text-obsidian-950 font-bold text-xs rounded-full shadow flex items-center gap-2 transition">
+                                <i class="fa-solid fa-plus"></i> Add New Product
+                            </button>
+                        </div>
+
+                        <!-- KPI Cards -->
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="text-xs font-semibold text-slate-500 uppercase">Total Revenue</div>
+                                <div class="text-2xl font-extrabold text-obsidian-900 mt-1">₹${totalRevenue.toLocaleString()}</div>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="text-xs font-semibold text-slate-500 uppercase">Active Orders</div>
+                                <div class="text-2xl font-extrabold text-gold-600 mt-1">${activeOrders}</div>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="text-xs font-semibold text-slate-500 uppercase">Low Stock Alerts</div>
+                                <div class="text-2xl font-extrabold text-rose-600 mt-1">${lowStock}</div>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="text-xs font-semibold text-slate-500 uppercase">Registered Users</div>
+                                <div class="text-2xl font-extrabold text-obsidian-900 mt-1">${this.users.length}</div>
+                            </div>
+                        </div>
+
+                        <!-- Orders Table -->
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                            <div class="px-6 py-4 border-b border-slate-200 flex justify-between items-center">
+                                <h4 class="font-bold text-obsidian-900">Order Management</h4>
+                                <span class="text-xs bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full font-semibold">${this.db.orders.length} Orders</span>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-xs sm:text-sm">
+                                    <thead class="bg-slate-50 text-slate-500 uppercase text-[11px]">
+                                        <tr>
+                                            <th class="px-6 py-3">Order ID</th>
+                                            <th class="px-6 py-3">Customer</th>
+                                            <th class="px-6 py-3">Total</th>
+                                            <th class="px-6 py-3">Date</th>
+                                            <th class="px-6 py-3">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                        ${this.db.orders.map(o => `
+                                            <tr class="hover:bg-slate-50">
+                                                <td class="px-6 py-3 font-bold text-obsidian-900">${o.id}</td>
+                                                <td class="px-6 py-3">
+                                                    <div class="font-semibold text-obsidian-900">${o.customer}</div>
+                                                    <div class="text-[11px] text-slate-400">${o.phone} • ${o.address}</div>
+                                                </td>
+                                                <td class="px-6 py-3 font-bold">₹${o.total.toLocaleString()}</td>
+                                                <td class="px-6 py-3 text-slate-500">${o.date}</td>
+                                                <td class="px-6 py-3">
+                                                    <select onchange="app.updateOrderStatus('${o.id}', this.value)" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 bg-white outline-none">
+                                                        ${['Pending', 'Processing', 'Shipped', 'Delivered'].map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Inventory Table -->
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                            <div class="px-6 py-4 border-b border-slate-200 flex justify-between items-center">
+                                <h4 class="font-bold text-obsidian-900">Eyeglass Inventory</h4>
+                                <span class="text-xs bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full font-semibold">${this.db.products.length} Items</span>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-xs sm:text-sm">
+                                    <thead class="bg-slate-50 text-slate-500 uppercase text-[11px]">
+                                        <tr>
+                                            <th class="px-6 py-3">Product</th>
+                                            <th class="px-6 py-3">Category</th>
+                                            <th class="px-6 py-3">Price</th>
+                                            <th class="px-6 py-3">Stock</th>
+                                            <th class="px-6 py-3 text-right">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                        ${this.db.products.map(p => `
+                                            <tr class="hover:bg-slate-50">
+                                                <td class="px-6 py-3">
+                                                    <div class="font-bold text-obsidian-900">${p.name}</div>
+                                                    <div class="text-[11px] text-slate-400">${p.id} • ${p.color}</div>
+                                                </td>
+                                                <td class="px-6 py-3">${p.category}</td>
+                                                <td class="px-6 py-3 font-bold">₹${p.price.toLocaleString()}</td>
+                                                <td class="px-6 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${p.stock <= 5 ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${p.stock} units</span></td>
+                                                <td class="px-6 py-3 text-right space-x-3">
+                                                    <button onclick="app.openInvModal('${p.id}')" class="text-gold-600 font-semibold text-xs hover:underline">Edit</button>
+                                                    <button onclick="app.deleteProduct('${p.id}')" class="text-rose-600 font-semibold text-xs hover:underline">Delete</button>
+                                                </td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            },
+
+            updateOrderStatus(orderId, newStatus) {
+                const o = this.db.orders.find(x => x.id === orderId);
+                if (!o) return;
+                o.status = newStatus;
+                this.addLog('INFO', `Admin updated order ${orderId} to ${newStatus}.`);
+                this.saveDB();
+                this.renderView();
+                this.toast(`Order ${orderId} updated to ${newStatus}`);
+            },
+
+            openInvModal(id = null) {
+                const title = document.getElementById('inv-modal-title');
+                if (id) {
+                    const p = this.db.products.find(x => x.id === id);
+                    title.textContent = 'Edit Product';
+                    document.getElementById('inv-id').value = p.id;
+                    document.getElementById('inv-name').value = p.name;
+                    document.getElementById('inv-category').value = p.category;
+                    document.getElementById('inv-price').value = p.price;
+                    document.getElementById('inv-stock').value = p.stock;
+                    document.getElementById('inv-color').value = p.color;
+                    document.getElementById('inv-desc').value = p.desc;
+                } else {
+                    title.textContent = 'Add Eyeglass Product';
+                    document.getElementById('inv-id').value = '';
+                    document.getElementById('inv-name').value = '';
+                    document.getElementById('inv-price').value = '';
+                    document.getElementById('inv-stock').value = '10';
+                    document.getElementById('inv-color').value = '';
+                    document.getElementById('inv-desc').value = '';
+                }
+                document.getElementById('inventory-modal').classList.remove('hidden');
+            },
+            closeInvModal() { document.getElementById('inventory-modal').classList.add('hidden'); },
+
+            saveProduct(e) {
+                e.preventDefault();
+                const id = document.getElementById('inv-id').value;
+                const payload = {
+                    name: document.getElementById('inv-name').value.trim(),
+                    category: document.getElementById('inv-category').value,
+                    price: Number(document.getElementById('inv-price').value),
+                    stock: Number(document.getElementById('inv-stock').value),
+                    color: document.getElementById('inv-color').value.trim(),
+                    desc: document.getElementById('inv-desc').value.trim(),
+                };
+                if (id) {
+                    const idx = this.db.products.findIndex(x => x.id === id);
+                    this.db.products[idx] = { id, ...payload };
+                    this.addLog('INFO', `Admin updated product ${id}.`);
+                } else {
+                    const newId = 'P-' + (100 + this.db.products.length + 1);
+                    this.db.products.unshift({ id: newId, ...payload });
+                    this.addLog('INFO', `Admin added product ${newId}.`);
+                }
+                this.saveDB();
+                this.closeInvModal();
+                this.renderView();
+                this.toast('Inventory saved successfully.');
+            },
+
+            deleteProduct(id) {
+                this.db.products = this.db.products.filter(p => p.id !== id);
+                this.addLog('WARN', `Admin deleted product ${id}.`);
+                this.saveDB();
+                this.renderView();
+                this.toast('Product removed.', 'info');
+            },
+
+            // ================= VIEW 3: FULL-SCREEN TECHNICAL TEAM PANEL =================
+            renderTechView(container) {
+                const dbSizeKB = (new Blob([JSON.stringify(this.db) + JSON.stringify(this.users)]).size / 1024).toFixed(2);
+                const dbData = this.dbInspectorTab === 'users' ? this.users : this.db[this.dbInspectorTab];
+
+                container.innerHTML = `
+                <div class="min-h-screen bg-[#0c1017] text-slate-200 flex flex-col fade-in">
+                    <!-- Tech Topbar -->
+                    <div class="bg-obsidian-950 text-white px-6 py-4 flex items-center justify-between border-b border-white/10 sticky top-0 z-30">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-sky-500 text-white flex items-center justify-center"><i class="fa-solid fa-server"></i></div>
+                            <div>
+                                <h2 class="font-serif font-bold text-lg leading-none">KISAN CHASMA GHAR &mdash; Technical Ops</h2>
+                                <p class="text-[11px] text-sky-400 mt-0.5">Signed in as ${this.currentUser.name}</p>
+                            </div>
+                        </div>
+                        <button onclick="app.signOut()" class="px-4 py-2 rounded-full bg-white/10 hover:bg-rose-600 text-white text-xs font-semibold transition flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
+                        </button>
+                    </div>
+
+                    <div class="max-w-7xl w-full mx-auto p-6 space-y-6">
+                        <!-- Health Cards -->
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="bg-obsidian-900 p-5 rounded-2xl border border-white/10">
+                                <div class="text-xs text-slate-400">System Status</div>
+                                <div class="text-lg font-bold text-emerald-400 mt-1 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span> Operational</div>
+                            </div>
+                            <div class="bg-obsidian-900 p-5 rounded-2xl border border-white/10">
+                                <div class="text-xs text-slate-400">LocalStorage Footprint</div>
+                                <div class="text-lg font-bold text-gold-400 mt-1">${dbSizeKB} KB / 5 MB</div>
+                            </div>
+                            <div class="bg-obsidian-900 p-5 rounded-2xl border border-white/10">
+                                <div class="text-xs text-slate-400">Total Users (kcg_users)</div>
+                                <div class="text-lg font-bold text-sky-400 mt-1">${this.users.length} Accounts</div>
+                            </div>
+                            <div class="bg-obsidian-900 p-5 rounded-2xl border border-white/10">
+                                <div class="text-xs text-slate-400">Active Log Entries</div>
+                                <div class="text-lg font-bold text-white mt-1">${this.db.logs.length} Events</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <!-- Controls -->
+                            <div class="bg-obsidian-900 rounded-2xl border border-white/10 p-6 space-y-5">
+                                <h3 class="font-bold text-white flex items-center gap-2"><i class="fa-solid fa-sliders text-sky-400"></i> Feature Toggles & Storefront Controls</h3>
+                                <div class="flex items-center justify-between p-4 rounded-xl bg-obsidian-950 border border-white/10">
+                                    <div>
+                                        <div class="font-semibold text-sm text-white">Maintenance Mode</div>
+                                        <div class="text-xs text-slate-400">Locks the public storefront for upgrades</div>
+                                    </div>
+                                    <input type="checkbox" ${this.db.settings.maintenanceMode ? 'checked' : ''} onchange="app.toggleMaintenance(this.checked)" class="w-5 h-5 accent-gold-400 cursor-pointer">
+                                </div>
+                                <div class="space-y-3 p-4 rounded-xl bg-obsidian-950 border border-white/10">
+                                    <div class="flex items-center justify-between">
+                                        <div class="font-semibold text-sm text-white">Announcement Banner</div>
+                                        <input type="checkbox" ${this.db.settings.showAnnouncement ? 'checked' : ''} onchange="app.toggleBanner(this.checked)" class="w-5 h-5 accent-gold-400 cursor-pointer">
+                                    </div>
+                                    <input type="text" id="tech-banner-input" value="${this.db.settings.announcementText}" class="w-full px-3 py-2 text-xs rounded-lg bg-obsidian-900 border border-white/15 text-white outline-none">
+                                    <button onclick="app.updateBannerText()" class="px-4 py-1.5 bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold rounded-full transition">Save Banner Text</button>
+                                </div>
+                            </div>
+
+                            <!-- Logs -->
+                            <div class="bg-obsidian-950 rounded-2xl border border-white/10 p-6 flex flex-col">
+                                <div class="flex justify-between items-center mb-3">
+                                    <h3 class="font-bold text-white flex items-center gap-2"><i class="fa-solid fa-terminal text-emerald-400"></i> Real-Time Activity Logs</h3>
+                                    <button onclick="app.clearLogs()" class="text-xs text-slate-400 hover:text-white underline">Clear</button>
+                                </div>
+                                <div class="font-mono text-[11px] space-y-1.5 overflow-y-auto max-h-56 pr-1">
+                                    ${this.db.logs.map(l => `
+                                        <div class="flex gap-2">
+                                            <span class="text-slate-500">[${l.time}]</span>
+                                            <span class="${l.level === 'WARN' ? 'text-gold-400' : 'text-emerald-400'} font-bold">${l.level}</span>
+                                            <span class="text-slate-300">${l.msg}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live JSON Database Inspector -->
+                        <div class="bg-obsidian-900 rounded-2xl border border-white/10 overflow-hidden">
+                            <div class="px-6 py-4 border-b border-white/10 flex flex-wrap justify-between items-center gap-3">
+                                <h3 class="font-bold text-white flex items-center gap-2"><i class="fa-solid fa-database text-gold-400"></i> Live localStorage DB Inspector</h3>
+                                <div class="flex gap-1 bg-obsidian-950 p-1 rounded-full">
+                                    ${['products', 'orders', 'users'].map(tab => `
+                                        <button onclick="app.setDbTab('${tab}')" class="px-3.5 py-1 rounded-full text-xs font-semibold capitalize transition ${this.dbInspectorTab === tab ? 'bg-gold-400 text-obsidian-950' : 'text-slate-400 hover:text-white'}">${tab}</button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            <pre class="bg-black/60 text-emerald-300 p-5 text-xs overflow-x-auto max-h-80 font-mono leading-relaxed">${JSON.stringify(dbData, null, 2)}</pre>
+                        </div>
+                    </div>
+                </div>`;
+            },
+
+            setDbTab(tab) { this.dbInspectorTab = tab; this.renderView(); },
+            toggleMaintenance(val) {
+                this.db.settings.maintenanceMode = val;
+                this.addLog('WARN', `Tech Team ${val ? 'ENABLED' : 'DISABLED'} Maintenance Mode.`);
+                this.saveDB();
+                this.toast(`Maintenance Mode ${val ? 'Enabled' : 'Disabled'}`, val ? 'warning' : 'success');
+            },
+            toggleBanner(val) {
+                this.db.settings.showAnnouncement = val;
+                this.saveDB();
+            },
+            updateBannerText() {
+                this.db.settings.announcementText = document.getElementById('tech-banner-input').value.trim();
+                this.addLog('INFO', 'Announcement banner text updated.');
+                this.saveDB();
+                this.toast('Banner text updated!');
+            },
+            clearLogs() {
+                this.db.logs = [{ time: new Date().toTimeString().split(' ')[0], level: 'INFO', msg: 'Logs cleared.' }];
+                this.saveDB();
+                this.renderView();
+            }
+        };
+
+        window.onload = () => app.init();
+    </script>
+</body>
+</html>
